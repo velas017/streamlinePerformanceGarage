@@ -80,6 +80,13 @@ export const siteConfig = {
   tagline: "Japanese Automotive Specialists",
   description:
     "Streamline Performance Garage is an independent Japanese automotive specialist in Concord, NC serving the Charlotte metro. Alignments, suspension, brakes, wheels and tires, performance upgrades, dyno tuning, engine work and honest repairs for Subaru, Honda, Nissan and Toyota.",
+  /**
+   * The home page's search description: at most 160 characters, the length a
+   * search result shows (CLAUDE.md §7). `description` above is the fuller text
+   * for the footer, the web manifest and schema.org.
+   */
+  metaDescription:
+    "Japanese automotive specialists in Concord, NC serving Charlotte. Alignments, brakes, dyno tuning, engine work and repairs for Subaru, Honda, Nissan and Toyota.",
   url: env.NEXT_PUBLIC_SITE_URL,
   /** Shown on the site and the inbox that receives booking-form requests. */
   email: "streamlineperformancellc@gmail.com",

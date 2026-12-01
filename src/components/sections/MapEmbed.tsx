@@ -21,6 +21,7 @@ export function MapEmbed({ location, className }: MapEmbedProps) {
           variant="secondary"
           icon="map-pin"
           iconPosition="start"
+          wrap
           target="_blank"
           rel="noopener noreferrer"
         >

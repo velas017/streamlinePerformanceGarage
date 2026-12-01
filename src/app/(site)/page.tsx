@@ -24,9 +24,9 @@ import { formatPhone, telHref } from "@/lib/utils";
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: `${siteConfig.name} | Japanese Car Repair & Tuning in Concord, NC`,
+  title: `Japanese Car Repair & Tuning in Concord, NC | ${siteConfig.wordmark.primary}`,
   absoluteTitle: true,
-  description: siteConfig.description,
+  description: siteConfig.metaDescription,
   path: "/",
   keywords: [
     "Japanese car repair Concord NC",

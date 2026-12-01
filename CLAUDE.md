@@ -4,7 +4,9 @@
 
 Marketing + lead-generation website for **Streamline Performance Garage, LLC**, an
 independent **Japanese automotive specialist** (Subaru, Nissan, Honda first) at
-5978 Grand National Ln SW, **Concord, NC 28027**, serving the **Charlotte** metro.
+5243 Morehead Rd, **Concord, NC 28027**, serving the **Charlotte** metro. (The shop
+moved from 5978 Grand National Ln SW; the site changed on 2026-11-30 and older
+place records may still show that address.)
 There is ONE physical shop; Charlotte and other cities are _service areas_ with
 their own landing pages, never fake second locations. (The repo folder is spelled
 `StreamlinePerfromance`; never copy that typo into user-facing text. The site is
@@ -215,7 +217,8 @@ Rules:
 
 ### Business context for content & keywords
 
-- **Location:** one shop in Concord, NC (near Charlotte Motor Speedway, off I-85).
+- **Location:** one shop in Concord, NC (next to Charlotte Motor Speedway, minutes
+  from I-85; client-approved wording 2026-11-30).
   Service area: Charlotte, Kannapolis, Harrisburg, Huntersville, Mooresville,
   Cornelius, Matthews, Mint Hill and the Cabarrus / Mecklenburg County area.
   `siteConfig.locations` holds physical shops; `content/service-areas.ts` holds

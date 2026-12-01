@@ -23,7 +23,7 @@ export function LocationsSection({ header }: LocationsSectionProps) {
           id="locations-heading"
           eyebrow="Visit the shop"
           title="Concord, North Carolina"
-          description="Just off I-85 near Charlotte Motor Speedway. Drivers come in from Charlotte, Kannapolis, Harrisburg, Huntersville and across the metro."
+          description="Next to Charlotte Motor Speedway, minutes from I-85. Drivers come in from Charlotte, Kannapolis, Harrisburg, Huntersville and across the metro."
           className="mb-0 sm:mb-0"
           {...header}
         />

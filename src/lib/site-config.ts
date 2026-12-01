@@ -123,19 +123,22 @@ export const siteConfig = {
       name: "Streamline Performance Garage – Concord, NC",
       phone: "+17042775099",
       address: {
-        streetAddress: "5978 Grand National Ln SW",
+        streetAddress: "5243 Morehead Rd",
         addressLocality: "Concord",
         addressRegion: "NC",
         postalCode: "28027",
         addressCountry: "US",
       },
-      /** Geocoded from the street address (OpenStreetMap). TODO(owner): confirm pin. */
-      geo: { latitude: 35.3452, longitude: -80.6762 },
+      /**
+       * Geocoded from the street address (OpenStreetMap), Concord 28027: the map
+       * data also has a 5243 Morehead Road in Harrisburg 28075. TODO(owner): confirm pin.
+       */
+      geo: { latitude: 35.3485, longitude: -80.6883 },
       hours: [weekdayHours],
       mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Streamline+Performance+Garage+5978+Grand+National+Ln+SW+Concord+NC+28027",
+        "https://www.google.com/maps/search/?api=1&query=Streamline+Performance+Garage+5243+Morehead+Rd+Concord+NC+28027",
       mapsEmbedQuery:
-        "Streamline Performance Garage, 5978 Grand National Ln SW, Concord, NC 28027",
+        "Streamline Performance Garage, 5243 Morehead Rd, Concord, NC 28027",
       image: images.concordShop,
     },
   ] as const satisfies readonly Location[],

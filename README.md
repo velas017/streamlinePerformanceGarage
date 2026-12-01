@@ -153,10 +153,12 @@ reviews and carry `data-nosnippet` so search results never quote them. On
 production, live reviews replace them automatically once the API is configured;
 remove the `GOOGLE_REVIEWS_MODE` variable from Vercel afterwards to tidy up.
 
-**Where this stands (2026-11-10):** the application for API access is under
-review. Google quoted 7 to 10 business days, so expect an answer between about
-2026-11-19 and 2026-11-24. Steps 1 to 3 below are done; steps 4 to 7 are open
-(4 and 5 do not need the approval). Nothing is in `.env.local` or on Vercel yet.
+**Where this stands (2026-11-30):** Google approved the application for API
+access. Steps 1 to 3 below are done; steps 4 to 7 are open. Nothing is in
+`.env.local` or on Vercel yet, and `siteConfig.googleBusiness` is still empty,
+so production keeps showing the labelled samples. This branch
+(`google-reviews-live`) holds the sign-in script and is kept up to date with
+`main`; it has no pull request yet.
 
 - The shop added the developer's Google account as a **manager** of the Business
   Profile. That account owns the Cloud project, submitted the form and will do
@@ -165,15 +167,17 @@ review. Google quoted 7 to 10 business days, so expect an answer between about
   our criteria") because of two form answers: the website was mistyped and
   "already have an allow-listed project" was answered Yes. The answers in step 2
   are the ones that got it into review.
-- If this one is rejected too, the likely reason is the applicant's email:
-  Google's [FAQ](https://developers.google.com/my-business/content/faq) asks
-  for "a valid business email address that is tied to your business domain".
-  The domain has no mailbox yet (no MX records), so that means adding email
-  forwarding at GoDaddy, making a Google account with that address, having the
-  shop add it as a manager, and applying from it. The other route is the
-  Places API with a plain API key, which needs no approval but returns at most
-  five reviews in Google's order, needs a billing account, and has terms
-  against storing reviews that do not fit a static page.
+- Had the second application been rejected, the likely reason was the
+  applicant's email: Google's
+  [FAQ](https://developers.google.com/my-business/content/faq) asks for "a
+  valid business email address that is tied to your business domain", and the
+  domain has no mailbox. The other route would have been the Places API with a
+  plain API key, which needs no approval but returns at most five reviews in
+  Google's order, needs a billing account, and has terms against storing
+  reviews that do not fit a static page. Neither was needed.
+- The shop moved to 5243 Morehead Rd on 2026-11-30. Changing the address on the
+  Business Profile can trigger a new verification (step 1), so check that the
+  profile still reads Verified before the sign-in in step 5.
 
 To connect it (Google approves API access by hand, so start early):
 

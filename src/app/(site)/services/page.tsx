@@ -15,7 +15,7 @@ import { formatPhone, telHref } from "@/lib/utils";
 export const metadata: Metadata = buildMetadata({
   title: "Japanese Sports Car Services",
   description:
-    "Every service we offer for Japanese cars in Concord, NC near Charlotte: alignments, suspension, wheels and tires, brakes, maintenance, diagnostics, engine work and dyno tuning.",
+    "Services for Japanese cars in Concord, NC near Charlotte: alignments, suspension, wheels and tires, brakes, maintenance, diagnostics, engine work and tuning.",
   path: "/services",
 });
 

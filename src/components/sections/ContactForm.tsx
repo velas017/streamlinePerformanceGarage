@@ -10,6 +10,7 @@ import {
   HONEYPOT_FIELD,
   leadFieldLabels,
   leadLocationOptions,
+  leadReplyWindow,
   leadServiceOptions,
 } from "@/lib/leads";
 
@@ -151,7 +152,7 @@ export function ContactForm() {
             <Button type="submit" size="lg" disabled={pending} aria-disabled={pending}>
               {pending ? "Sending…" : "Request appointment"}
             </Button>
-            <p className="text-sm text-muted">We reply within one business day.</p>
+            <p className="text-sm text-muted">We reply {leadReplyWindow}.</p>
           </div>
         </>
       )}

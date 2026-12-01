@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const button = cva(
   [
-    "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap focus-ring",
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold focus-ring",
     "transition-colors select-none motion-safe:duration-150",
     "disabled:pointer-events-none disabled:opacity-50",
   ],
@@ -26,8 +26,13 @@ const button = cva(
         md: "min-h-12 px-6 text-base",
         lg: "min-h-14 px-8 text-lg",
       },
+      // Labels stay on one line unless a long one must fit a 320px screen.
+      wrap: {
+        false: "whitespace-nowrap",
+        true: "max-w-full py-2 text-center whitespace-normal",
+      },
     },
-    defaultVariants: { variant: "primary", size: "md" },
+    defaultVariants: { variant: "primary", size: "md", wrap: false },
   },
 );
 
@@ -63,7 +68,7 @@ function isAnchor(props: ButtonProps): props is AnchorLikeProps {
  */
 export function Button(props: ButtonProps) {
   const classes = cn(
-    button({ variant: props.variant, size: props.size }),
+    button({ variant: props.variant, size: props.size, wrap: props.wrap }),
     props.className,
   );
   const iconPosition = props.iconPosition ?? "end";
@@ -80,6 +85,7 @@ export function Button(props: ButtonProps) {
     const {
       variant,
       size,
+      wrap,
       icon,
       iconPosition,
       className,
@@ -104,6 +110,7 @@ export function Button(props: ButtonProps) {
   const {
     variant,
     size,
+    wrap,
     icon,
     iconPosition: _pos,
     className,

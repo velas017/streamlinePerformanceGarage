@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const controlClasses =
-  "focus-ring w-full rounded-md border border-border-strong bg-surface px-4 py-3 text-fg placeholder:text-muted/70 aria-[invalid=true]:border-danger min-h-12";
+  "focus-ring w-full rounded-md border border-border-field bg-surface px-4 py-3 text-fg placeholder:text-muted aria-[invalid=true]:border-danger min-h-12";
 
 interface FieldShellProps {
   readonly id: string;
@@ -158,7 +158,10 @@ export function SelectField({
       className={className}
     >
       {(a11y) => (
-        <select {...a11y} {...select}>
+        // Keyed on its default: React applies a select's defaultValue only when
+        // it mounts, so after a failed submit the form reset would otherwise
+        // put the choice back to the placeholder while the other fields keep theirs.
+        <select key={String(select.defaultValue ?? "")} {...a11y} {...select}>
           {placeholder ? (
             <option value="" disabled>
               {placeholder}

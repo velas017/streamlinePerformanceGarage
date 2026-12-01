@@ -18,9 +18,9 @@ import { primaryLocation, siteConfig } from "@/lib/site-config";
 import { formatPhone, joinWithAnd, telHref } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Our Japanese Automotive Shop",
+  title: "About Our Japanese Auto Shop",
   description:
-    "Streamline Performance Garage is an independent, enthusiast-run Japanese automotive shop in Concord, NC serving Charlotte. Learn how we work and why Subaru, Nissan and Honda owners trust us.",
+    "Independent, enthusiast-run Japanese automotive shop in Concord, NC serving Charlotte. How we work and why Subaru, Honda, Nissan and Toyota owners trust us.",
   path: "/about",
 });
 
@@ -28,12 +28,12 @@ const values: readonly { icon: IconName; title: string; body: string }[] = [
   {
     icon: "clipboard-check",
     title: "Documented, not guessed",
-    body: "Alignment printouts, datalogs, dyno graphs and photo inspections. You get evidence for every recommendation and every result.",
+    body: "Alignment printouts, datalogs and dyno graphs. You get evidence for every recommendation and every result.",
   },
   {
     icon: "car",
     title: "Japanese platforms only",
-    body: "Specializing lets us keep the right tools, factory-level diagnostics and parts relationships for the cars we love.",
+    body: "Specializing lets us keep the right tools and parts relationships for the cars we love.",
   },
   {
     icon: "shield",

@@ -43,6 +43,8 @@ export function MobileNav({ items, phone }: MobileNavProps) {
 
   // Close when the route changes (link clicked or back button). This is React's
   // "adjust state during render" pattern rather than a setState-in-effect.
+  // Links also close the menu themselves (onClick below): a link to the page
+  // you are already on changes no route, so this alone left the menu open.
   const [previousPathname, setPreviousPathname] = useState(pathname);
   if (pathname !== previousPathname) {
     setPreviousPathname(pathname);
@@ -93,6 +95,7 @@ export function MobileNav({ items, phone }: MobileNavProps) {
                   partial
                   className={linkClasses}
                   activeClassName="text-accent"
+                  onClick={close}
                 >
                   {item.label}
                 </ActiveLink>
@@ -104,6 +107,7 @@ export function MobileNav({ items, phone }: MobileNavProps) {
                           href={child.href}
                           className={childLinkClasses}
                           activeClassName="text-accent"
+                          onClick={close}
                         >
                           {child.label}
                         </ActiveLink>
@@ -117,7 +121,7 @@ export function MobileNav({ items, phone }: MobileNavProps) {
         </nav>
 
         <div className="flex flex-col gap-3 border-t border-border p-4">
-          <BookNowButton size="lg" />
+          <BookNowButton size="lg" onClick={close} />
           <Button
             href={telHref(phone)}
             variant="secondary"

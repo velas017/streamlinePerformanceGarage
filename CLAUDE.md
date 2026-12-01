@@ -403,7 +403,7 @@ Rules:
 6. Lighthouse (mobile) via Chrome DevTools MCP: Performance ≥ 95, A11y 100,
    SEO ≥ 95, Best Practices ≥ 95.
 
-## 10. Next.js 16 specifics (this repo runs 16.3.x — do not use 14/15 idioms)
+## 10. Next.js 16 specifics (this repo runs 16.4.x — do not use 14/15 idioms)
 
 - `params` / `searchParams` are **Promises**; type pages with the global
   `PageProps<"/services/[slug]">` and layouts with `LayoutProps<"/">` (no import).

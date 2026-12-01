@@ -158,7 +158,10 @@ export function SelectField({
       className={className}
     >
       {(a11y) => (
-        <select {...a11y} {...select}>
+        // Keyed on its default: React applies a select's defaultValue only when
+        // it mounts, so after a failed submit the form reset would otherwise
+        // put the choice back to the placeholder while the other fields keep theirs.
+        <select key={String(select.defaultValue ?? "")} {...a11y} {...select}>
           {placeholder ? (
             <option value="" disabled>
               {placeholder}

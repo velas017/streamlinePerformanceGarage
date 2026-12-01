@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const controlClasses =
-  "focus-ring w-full rounded-md border border-border-strong bg-surface px-4 py-3 text-fg placeholder:text-muted/70 aria-[invalid=true]:border-danger min-h-12";
+  "focus-ring w-full rounded-md border border-border-field bg-surface px-4 py-3 text-fg placeholder:text-muted aria-[invalid=true]:border-danger min-h-12";
 
 interface FieldShellProps {
   readonly id: string;

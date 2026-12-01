@@ -8,6 +8,9 @@
  *   accent (silver) / bg ≈ 11.6:1   accent-fg / accent ≈ 11.6:1
  *   focus / bg ≈ 21:1 (outline-offset keeps the page bg adjacent to the ring;
  *   accent-toned sections override --color-focus to black)
+ *   border-field / surface ≈ 3.7:1   border-field / bg ≈ 4:1 (form field
+ *   outlines need 3:1, WCAG 1.4.11; border-strong is 2.1:1 and is for
+ *   controls whose label already identifies them)
  */
 @theme {
   --color-bg: #0a0a0a;
@@ -15,6 +18,7 @@
   --color-surface-2: #1e1e1e;
   --color-border: #2c2c2c;
   --color-border-strong: #4b4b4b;
+  --color-border-field: #707070;
   --color-fg: #ffffff;
   --color-muted: #a9a9ae;
   --color-accent: #c7c9cf;

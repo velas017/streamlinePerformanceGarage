@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
-  description: `How ${siteConfig.name} collects, uses and protects the information you share when you contact our Concord or Charlotte, NC shops.`,
+  description: `How ${siteConfig.name} collects, uses and protects the information you share when you contact our shop in Concord, NC.`,
   path: "/privacy",
 });
 
@@ -27,9 +27,9 @@ export default function PrivacyPage() {
         <Prose>
           <p>
             When you submit our contact form we collect your name, email address, phone
-            number (if provided), vehicle details and message so we can respond to your
-            request and schedule service. We use this information only to communicate with
-            you about your vehicle.
+            number, vehicle details and message so we can respond to your request and
+            schedule service. We use this information only to communicate with you about
+            your vehicle.
           </p>
           <p>
             We do not sell or rent your personal information. We share it only with the

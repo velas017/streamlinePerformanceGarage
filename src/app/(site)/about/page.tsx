@@ -28,12 +28,12 @@ const values: readonly { icon: IconName; title: string; body: string }[] = [
   {
     icon: "clipboard-check",
     title: "Documented, not guessed",
-    body: "Alignment printouts, datalogs, dyno graphs and photo inspections. You get evidence for every recommendation and every result.",
+    body: "Alignment printouts, datalogs and dyno graphs. You get evidence for every recommendation and every result.",
   },
   {
     icon: "car",
     title: "Japanese platforms only",
-    body: "Specializing lets us keep the right tools, factory-level diagnostics and parts relationships for the cars we love.",
+    body: "Specializing lets us keep the right tools and parts relationships for the cars we love.",
   },
   {
     icon: "shield",

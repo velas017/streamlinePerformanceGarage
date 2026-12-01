@@ -87,7 +87,7 @@ src/
     seo.ts                  # buildMetadata(), JSON-LD builders (AutoRepair, Service…)
     og.tsx                  # Shared ImageResponse renderer for opengraph-image.tsx files
     env.ts                  # zod-validated process.env — import this, never process.env
-    leads.ts                # Contact-form schema, labels + deliverLead()
+    leads.ts                # Contact-form schema, labels, reply promise + deliverLead()
     email.ts                # sendEmail(): the one Resend call (booking form + admin emails)
     admin/                  # Admin sign-in: auth.ts (rules), store.ts (Redis), crypto.ts,
                             # session.ts (cookies), request.ts (host check), config.ts, emails.ts
@@ -171,9 +171,13 @@ Rules:
 - **Keyboard:** everything operable by keyboard. Visible focus ring on all
   interactive elements (`focus-visible:` ring, ≥3:1 contrast against adjacent
   colors). Mobile menu: focus trapped when open, `Escape` closes, focus returns to
-  the trigger, `aria-expanded` + `aria-controls` on the trigger.
+  the trigger, `aria-expanded` + `aria-controls` on the trigger. Every link in
+  it closes it (`onClick`), because a link to the current page changes no route.
 - **Contrast:** text ≥ 4.5:1, large text (≥24px or ≥19px bold) ≥ 3:1, UI
-  components & focus indicators ≥ 3:1. Verify token pairs; don't guess.
+  components & focus indicators ≥ 3:1. Verify token pairs; don't guess. Form
+  field outlines use `border-border-field` (3.7:1 on the field, client decision
+  2026-11-30), never `border-border-strong` (2.1:1); placeholder text is full
+  `text-muted`, never a faded one. Lighthouse and axe test neither.
 - **Target size:** interactive targets ≥ 44×44 CSS px (exceeds 2.5.8 minimum).
 - **Images:** descriptive `alt` (include make/model when a car is shown);
   `alt=""` for decorative; never "image of" / "photo of".
@@ -181,6 +185,8 @@ Rules:
   not color alone; errors rendered in text, linked via `aria-describedby`,
   `aria-invalid="true"` on the field, focus moves to first error on submit;
   success message in an `aria-live="polite"` region. `autocomplete` attributes set.
+  After an error every field keeps what was entered. `SelectField` is keyed on
+  its `defaultValue` for this: React applies a select's default only on mount.
 - **Motion:** respect `prefers-reduced-motion` — wrap non-essential animation in
   `motion-safe:`. No autoplay video with sound; no content that flashes.
 - **Color is never the only signal.** Pair with text/icon/underline.
@@ -206,6 +212,9 @@ Rules:
 - **Touch:** no hover-only interactions; anything revealed on hover is also
   reachable by tap/focus. Sticky "Call now" / "Book" CTA on mobile is acceptable
   but must not cover content or the skip link.
+- **Long button labels:** `Button` keeps its label on one line. A label that
+  cannot fit 320px gets the `wrap` prop (the Google Maps button), not a
+  shorter label per breakpoint.
 - **Images:** correct `sizes` attribute per layout so mobile doesn't download
   desktop assets. Hero uses `min-h-[100dvh]`-style units, never `100vh`.
 - **Navigation:** hamburger under `lg`; inline nav at `lg+`. Same content list from
@@ -237,6 +246,10 @@ Rules:
   business does not offer them and their URLs redirect to `/services`.)
 - **Equipment (confirmed by the client):** Hunter Engineering laser alignment
   machine and a Mustang AWD dyno. Name them; never invent other equipment.
+  "Factory-level diagnostics" and "photo inspections" are unconfirmed and came
+  off the About page on 2026-11-30; do not add them back or reuse them. The
+  Diagnostics card on `/services` and the hidden maintenance page in
+  `content/services.ts` still say so and have not been put to the client.
 - **No warranty claims anywhere** (client decision 2026-09-07). FAQs about a
   car's _manufacturer_ warranty are fine; claims about the shop's own warranty are not.
 - **Primary keyword patterns:** "Japanese car repair Concord NC", "Subaru specialist Charlotte NC", "{make} specialist Charlotte", "{model} tuning Concord NC",
@@ -245,9 +258,17 @@ Rules:
 ### Rules
 
 - **Every page** exports `metadata` (static) or `generateMetadata` (dynamic) via
-  `buildMetadata()`. Page title ≤ 55 chars, unique; the root template appends
-  `" | Streamline Performance"`. Description 120–160 chars, includes a city name
-  and a service/make where natural. Canonical URL set on every page.
+  `buildMetadata()`. Titles are unique; the root template appends
+  `" | Streamline Performance Garage"` (32 characters). On the six main pages
+  (Home, Services, Gallery, About, Contact, Privacy) the full title, brand
+  included, is ≤ 60 characters. Home sets an absolute title that ends in
+  `| Streamline`, and its description is `siteConfig.metaDescription`
+  (`siteConfig.description` is the fuller text for the footer, manifest and
+  schema). On service, location and service-area pages the title is ≤ 55
+  before the brand, so their full titles run past 60: shorten them when they
+  are linked again. Description 120–160 chars, includes a city name and a
+  service/make where natural. `content/__tests__/seo-rules.test.ts` enforces
+  all of it. Canonical URL set on every page.
 - **Open Graph + Twitter** cards on every page. OG images are generated by the
   `opengraph-image.tsx` file conventions through the shared `lib/og.tsx` renderer;
   never hand-set `openGraph.images`.
@@ -374,7 +395,10 @@ Rules:
   (the shop calls customers back first). No "Preferred shop" question while
   there is one shop. `asksForShop` in `lib/leads.ts` brings it back by itself
   when a second shop is added to `siteConfig.locations`. Requests are emailed to
-  `siteConfig.email` through Resend (README → "Booking form").
+  `siteConfig.email` through Resend (README → "Booking form"). The reply
+  promise is "within one business day" (client decision 2026-11-30, not
+  "usually the same day"): the CTA banner, the Contact page and the form read
+  `leadReplyWindow` from `lib/leads.ts`. Never write a reply time inline.
 - **Footer (client decision 2026-10-21):** no Services / Visit / Company link
   columns. Logo, socials, NAP with the address linking to Google Maps
   (`sections/AddressLink`, also used by the location card), hours, and a bottom

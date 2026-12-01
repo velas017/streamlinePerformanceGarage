@@ -1,7 +1,8 @@
 # Streamline Performance Garage — Website
 
 Marketing and lead-generation site for Streamline Performance Garage, LLC, a Japanese
-automotive specialist (Subaru, Nissan, Honda) in Concord, NC serving the Charlotte metro. Built with Next.js 16 (App Router),
+automotive specialist (Subaru, Honda, Nissan, Toyota) at 5243 Morehead Rd, Concord, NC
+28027, serving the Charlotte metro. Built with Next.js 16.4 (App Router), React 19,
 TypeScript, Tailwind CSS v4, and Vitest.
 
 Read `CLAUDE.md` before contributing: it defines the architecture, DRY rules,
@@ -57,24 +58,56 @@ at Vercel and Resend:
   `.env.example`. `vercel env pull` overwrites `.env.local`, so merge values in
   by hand instead.
 
+## Where things stand (2026-11-30)
+
+A full review of the site on 2026-11-30 produced a list of approved changes,
+built one step at a time, each as its own pull request:
+
+| Step              | What                                                                                                                                            | Status                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1. Address        | The shop moved to 5243 Morehead Rd; "Next to Charlotte Motor Speedway, minutes from I-85"                                                       | Live (#8)                                 |
+| 2. Upgrade        | Next.js 16.4.6, React 19.3.1 and the in-range minor updates; `npm audit` reports nothing                                                        | Live (#9)                                 |
+| 3. Google reviews | Real reviews in place of the labelled samples, with a "Leave a review" button                                                                   | Waiting on the Google sign-in (see below) |
+| 4. Visitor fixes  | Service choice kept after a form error, phone menu, Maps button at 320px, field outlines, privacy wording, search titles and descriptions, etc. | Live (#10)                                |
+| 5. Rate limiting  | Two approved hardening changes: the admin sign-in counter and a shared counter for the booking form                                             | Not started                               |
+| 6. Housekeeping   | Six small fixes (footer year, the Instagram follow card at 320px, sitemap dates, the breadcrumb Home link, this file, `CLAUDE.md`)              | Not started                               |
+
+Each step is a branch from `main` and one pull request; merging to `main`
+deploys to production.
+
+Dependencies, as of step 2: `next`, `react`, `react-dom` and
+`eslint-config-next` are pinned to exact versions. The next major versions of
+ESLint (10), TypeScript (7), Vitest (5), jsdom (31), jest-dom (8) and
+`@types/node` (26) were left alone on purpose; each needs its own look.
+
 ## Still open
 
 Marked `TODO(owner)` in code:
 
-- `src/lib/site-config.ts`: confirm address, phone, email and hours, set
-  `foundingYear`, verify the map pin, and fill in `googleBusiness` once Google
-  approves API access.
-- `src/content/locations.ts`: confirm the directions wording.
-- `src/app/(site)/about/page.tsx`: the real founding story and team.
+- `src/lib/site-config.ts`: confirm the map pin for 5243 Morehead Rd (the
+  coordinates came from a geocoder, which also knows a 5243 Morehead Road in
+  Harrisburg, 28075), set `foundingYear`, and fill in `googleBusiness` (step 7
+  under "Google reviews").
+- `src/content/locations.ts`: turn-by-turn directions for the Morehead Rd shop.
+- `src/app/(site)/about/page.tsx`: the real founding story and team. "Factory-level
+  diagnostics" and "photo inspections" were taken off the page on 2026-11-30
+  until the shop confirms them. The Diagnostics card on `/services` and the
+  hidden maintenance page (`src/content/services.ts`) still use that wording.
 
 Outside the code:
 
-- Admin area: the four go-live steps under "Admin area" (subdomain in Vercel
-  and GoDaddy, `ADMIN_EMAILS`, `ADMIN_SECRET`). Until then it answers nowhere.
-- Google reviews: the Google Cloud and API access steps under "Google reviews".
-  Labelled samples show until then.
+- The shop's address on Google Business Profile, Apple Maps, Facebook,
+  Instagram, Bing and Yelp: the owner updates these. Changing the address on
+  the Business Profile can trigger a new verification.
+- Google reviews: Google approved API access (2026-11-30). The OAuth client,
+  the one-time sign-in and the Vercel values are left; "Google reviews" has
+  the steps. Labelled samples show until then.
 - Vercel plan: the project is on Hobby, whose terms do not allow commercial
-  sites; moving to Pro is undecided.
+  sites. Moving to Pro is decided and still to be done.
+- This repository is public; it is to be made private.
+- The three unlinked pages (`/locations`, `/locations/concord`,
+  `/service-areas/charlotte`) have titles of 67 to 75 characters with the brand
+  appended, over the 60 that the main pages are held to.
 - streamlineperformancegarage.com (registered elsewhere, not the shop's) still
   redirects to an unrelated site.
 - Optional: verify the domain in Google Search Console and submit
@@ -183,6 +216,13 @@ the same labels the form shows. The form asks which shop only when
 `siteConfig.locations` has more than one. Anything but the live site prefixes the subject
 with `[Test]`.
 
+The site promises a reply "within one business day" (client decision
+2026-11-30) in three places: the banner at the foot of every page, the Contact
+page and the line beside the form's button. All three read `leadReplyWindow` in
+`src/lib/leads.ts`. After an error the form gives back everything the visitor
+entered, the Service choice included, and moves focus to the first field at
+fault.
+
 Resend only sends from a verified domain: `streamlineperformancellc.com` is
 added in Resend (us-east-1) and its records live in GoDaddy DNS on the
 `resend._domainkey`, `send` and `rsend` names, apart from the website's
@@ -225,7 +265,7 @@ The shop's inbox is the root of trust: whoever can read an admin's email can
 choose a new password and receive the codes. Keep Google's own 2-Step
 Verification on for that Gmail account.
 
-To put it live (once):
+It is live. How it was put live, for a rebuild or a second environment:
 
 1. Vercel → the project → Settings → Domains → add
    `admin.streamlineperformancellc.com` (Production).

@@ -16,7 +16,7 @@ import { formatPhone, telHref } from "@/lib/utils";
 export const metadata: Metadata = buildMetadata({
   title: "Book Now or Contact Us",
   description:
-    "Book an appointment at Streamline Performance Garage in Concord, NC. Request alignments, tuning, repairs or maintenance for your Subaru, Nissan or Honda online, or call the shop.",
+    "Book an appointment at Streamline Performance Garage in Concord, NC: alignments, tuning, repairs or maintenance for your Subaru, Honda, Nissan or Toyota.",
   path: "/contact",
 });
 

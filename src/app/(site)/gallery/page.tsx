@@ -10,7 +10,7 @@ import { buildMetadata, imageGallerySchema } from "@/lib/seo";
 
 const title = "Photo Gallery";
 const description =
-  "Photos from inside Streamline Performance Garage in Concord, NC: Subaru, Honda, Nissan and Lexus builds in the bays, on the lifts, on the alignment rack and at the track.";
+  "Photos from Streamline Performance Garage in Concord, NC: Subaru, Honda, Nissan and Toyota builds in the bays, on the alignment rack and at the track.";
 
 export const metadata: Metadata = buildMetadata({ title, description, path: "/gallery" });
 

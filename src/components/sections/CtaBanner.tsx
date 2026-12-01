@@ -2,6 +2,7 @@ import { BookNowButton } from "@/components/layout/BookNowButton";
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
+import { leadReplyWindow } from "@/lib/leads";
 import { siteConfig } from "@/lib/site-config";
 import { formatPhone, telHref } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ export interface CtaBannerProps {
 
 export function CtaBanner({
   title = "Ready to book your next appointment?",
-  description = "Tell us what you drive and what you need. We will confirm a time at our Concord shop, usually the same day.",
+  description = `Tell us what you drive and what you need. We will confirm a time at our Concord shop ${leadReplyWindow}.`,
 }: CtaBannerProps) {
   return (
     <Section id="cta" labelledBy="cta-heading" tone="accent" padding="tight">

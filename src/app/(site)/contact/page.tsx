@@ -9,6 +9,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { generalFaqs } from "@/content/faqs";
 import { images } from "@/content/images";
+import { leadReplyWindow } from "@/lib/leads";
 import { buildMetadata } from "@/lib/seo";
 import { primaryLocation, siteConfig } from "@/lib/site-config";
 import { formatPhone, telHref } from "@/lib/utils";
@@ -27,7 +28,7 @@ export default function ContactPage() {
       <Hero
         eyebrow="Contact & booking"
         title="Book your next appointment"
-        lead="Tell us what you drive and what you need. We confirm most requests within one business day, and you can always call the shop directly."
+        lead={`Tell us what you drive and what you need. We confirm most requests ${leadReplyWindow}, and you can always call the shop directly.`}
         image={images.contactHero}
         actions={
           <>

@@ -55,6 +55,13 @@ export const leadServiceOptions = [
   { value: "other", label: "Something else / not sure" },
 ];
 
+/**
+ * How soon the shop answers a request. The banner on every page, the Contact
+ * page and the form all promise this, so they say it from here (client
+ * decision 2026-11-30: one promise, "within one business day").
+ */
+export const leadReplyWindow = "within one business day";
+
 /** Honeypot input name; bots fill it, humans never see it. */
 export const HONEYPOT_FIELD = "company";
 

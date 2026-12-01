@@ -16,8 +16,7 @@ import { formatPhone, joinWithAnd, telHref } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Our Concord, NC Shop & Service Area",
-  description:
-    "Visit Streamline Performance Garage at 5978 Grand National Ln SW in Concord, NC, just off I-85 near Charlotte Motor Speedway. Hours, directions and the Charlotte-area communities we serve.",
+  description: `Visit ${siteConfig.name} at ${primaryLocation.address.streetAddress} in Concord, NC, next to Charlotte Motor Speedway. Hours, directions and the areas we serve.`,
   path: "/locations",
 });
 
@@ -28,7 +27,7 @@ export default function LocationsPage() {
       <Hero
         eyebrow="Location"
         title="One shop in Concord, serving the Charlotte metro"
-        lead={`We serve ${joinWithAnd(siteConfig.serviceAreas)} and the surrounding ${joinWithAnd(siteConfig.counties)} area from our shop just off I-85.`}
+        lead={`We serve ${joinWithAnd(siteConfig.serviceAreas)} and the surrounding ${joinWithAnd(siteConfig.counties)} area from our shop next to Charlotte Motor Speedway.`}
         image={images.concordShop}
         actions={
           <>

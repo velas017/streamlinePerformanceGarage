@@ -28,6 +28,7 @@ export const trustPoints = [
   {
     icon: "map-pin",
     label: "Conveniently located in Concord, NC",
-    detail: "Just off I-85 near Charlotte Motor Speedway, 20 minutes from Uptown.",
+    detail:
+      "Next to Charlotte Motor Speedway, minutes from I-85 and 20 minutes from Uptown.",
   },
 ] as const satisfies readonly TrustPoint[];

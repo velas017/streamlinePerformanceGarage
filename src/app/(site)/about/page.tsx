@@ -90,9 +90,9 @@ export default function AboutPage() {
                 begins.
               </p>
               <p>
-                We are just off I-85 near Charlotte Motor Speedway, which makes us an easy
-                drive from Charlotte, Kannapolis, Harrisburg and the whole north side of
-                the metro.
+                We are next to Charlotte Motor Speedway, minutes from I-85, which makes us
+                an easy drive from Charlotte, Kannapolis, Harrisburg and the whole north
+                side of the metro.
               </p>
             </Prose>
           </div>

@@ -112,7 +112,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           eyebrow: "Where",
           title: `${service.shortName} at our Concord shop`,
           description:
-            "Just off I-85 near Charlotte Motor Speedway. Charlotte, Kannapolis and Harrisburg drivers make the trip every week.",
+            "Next to Charlotte Motor Speedway, minutes from I-85. Charlotte, Kannapolis and Harrisburg drivers make the trip every week.",
         }}
       />
 

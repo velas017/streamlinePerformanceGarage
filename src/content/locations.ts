@@ -15,7 +15,7 @@ export const locationContent: Record<LocationId, LocationContent> = {
     headline: "Japanese Automotive Specialists in Concord, NC",
     intro: [
       "Streamline Performance Garage is an independent shop in Concord, North Carolina that works on Japanese cars and nothing else. Subaru, Honda, Nissan and Toyota are what you will find on the lifts. Alignments, suspension, brakes, wheels and tires, maintenance, diagnostics, engine and transmission work and dyno tuning all happen here.",
-      "We are just off I-85 near Charlotte Motor Speedway, which puts us within an easy drive of Kannapolis, Harrisburg, Huntersville and the whole north side of Charlotte. Enthusiasts drive in from across the metro because they want technicians who know their platform and a shop that explains its work.",
+      "We are next to Charlotte Motor Speedway, minutes from I-85, which puts us within an easy drive of Kannapolis, Harrisburg, Huntersville and the whole north side of Charlotte. Enthusiasts drive in from across the metro because they want technicians who know their platform and a shop that explains its work.",
     ],
     neighborhoods: [
       "Downtown Concord",
@@ -28,9 +28,8 @@ export const locationContent: Record<LocationId, LocationContent> = {
       "Salisbury",
       "University City",
     ],
-    /** TODO(owner): confirm the turn-by-turn wording. */
-    directions:
-      "From I-85, take the Concord Mills / Speedway Boulevard exit and head toward Charlotte Motor Speedway. Grand National Lane SW is a few minutes from the exit; look for the Streamline Performance Garage sign.",
+    /** TODO(owner): turn-by-turn wording for the Morehead Rd shop. */
+    directions: "We are on Morehead Rd in Concord, beside Charlotte Motor Speedway.",
     faqs: [
       {
         question: "Do you have an alignment rack and a dyno on site?",

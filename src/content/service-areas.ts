@@ -50,7 +50,7 @@ export const serviceAreas = [
       {
         question: "How far is the shop from Charlotte?",
         answer:
-          "About 20 minutes from Uptown via I-85 North, and 10 to 15 minutes from University City or Harrisburg. We are just off the interstate near Charlotte Motor Speedway.",
+          "About 20 minutes from Uptown via I-85 North, and 10 to 15 minutes from University City or Harrisburg. We are next to Charlotte Motor Speedway, minutes from the interstate.",
       },
       {
         question: "Can I drop my car off early or leave it overnight?",

@@ -147,26 +147,36 @@ Modes (`GOOGLE_REVIEWS_MODE`): `live` (default once configured), `mock`
 (the labelled samples in `src/content/sample-reviews.ts`), `off`. Without a mode
 and without the API the section renders nothing.
 
-Production runs `mock` for now (client decision 2026-10-27, kept at launch on
-2026-10-29) so the shop can see the carousel before Google is connected. The samples say they are not real
-reviews and carry `data-nosnippet` so search results never quote them. On
-production, live reviews replace them automatically once the API is configured;
-remove the `GOOGLE_REVIEWS_MODE` variable from Vercel afterwards to tidy up.
+Production shows the shop's real reviews since 2026-12-10 and has no
+`GOOGLE_REVIEWS_MODE`. Before that it ran `mock` (client decision 2026-10-27,
+kept at launch on 2026-10-29) so the shop could see the carousel. On production
+a `mock` setting gives way to live reviews by itself once the API is configured.
 
-**Where this stands (2026-11-30):** Google approved the application for API
-access. Steps 1 to 3 below are done; steps 4 to 7 are open. Nothing is in
-`.env.local` or on Vercel yet, and `siteConfig.googleBusiness` is still empty,
-so production keeps showing the labelled samples. This branch
-(`google-reviews-live`) holds the sign-in script and is kept up to date with
-`main`; it has no pull request yet.
+Preview deployments still run `mock` and have no Google credentials, so a pull
+request's preview shows the labelled samples. To see real reviews before a
+change goes live, run a production build on a computer whose `.env.local` has
+the three `GOOGLE_BUSINESS_*` values: `npm run build && npm run start`. The
+samples say they are not real reviews and carry `data-nosnippet` so search
+results never quote them.
+
+**Where this stands (2026-12-10):** live (#12). The three `GOOGLE_BUSINESS_*`
+values are on Vercel Production and `siteConfig.googleBusiness` holds the
+listing's IDs and links. On that day the listing read 5.0 from 110 reviews.
+
+If Google cannot be reached, or sends something unexpected, the section shows a
+link to the listing instead of reviews and the reason is logged
+(`[google-reviews]`). One review with an unexpected shape is skipped without
+affecting the others, and both requests give up after 10 seconds.
+
+How it got here, for whoever has to do it again:
 
 - The shop added the developer's Google account as a **manager** of the Business
-  Profile. That account owns the Cloud project, submitted the form and will do
-  the sign-in in step 5. A manager is enough; it does not have to be the owner.
+  Profile. That account submitted the form and did the sign-in in step 5. A
+  manager is enough; it does not have to be the owner.
 - A first application on 2026-11-10 was rejected within minutes ("doesn't meet
   our criteria") because of two form answers: the website was mistyped and
   "already have an allow-listed project" was answered Yes. The answers in step 2
-  are the ones that got it into review.
+  are the ones that got it approved (2026-11-30).
 - Had the second application been rejected, the likely reason was the
   applicant's email: Google's
   [FAQ](https://developers.google.com/my-business/content/faq) asks for "a
@@ -175,11 +185,15 @@ so production keeps showing the labelled samples. This branch
   plain API key, which needs no approval but returns at most five reviews in
   Google's order, needs a billing account, and has terms against storing
   reviews that do not fit a static page. Neither was needed.
+- The Cloud project turned out to belong to a different Google account than the
+  one that submitted the form. Google shows the reviews API only to the account
+  it approved, which cost most of a day: see step 6.
 - The shop moved to 5243 Morehead Rd on 2026-11-30. Changing the address on the
   Business Profile can trigger a new verification (step 1), so check that the
-  profile still reads Verified before the sign-in in step 5.
+  profile still reads Verified before signing in again.
 
-To connect it (Google approves API access by hand, so start early):
+To connect it again, or on another project (Google approves API access by hand,
+so start early):
 
 1. The Business Profile must be verified for 60+ days and list the shop's own
    domain, `https://streamlineperformancellc.com`, as its website. Google shows
@@ -204,8 +218,13 @@ To connect it (Google approves API access by hand, so start early):
    minute (IAM & Admin → Quotas & System Limits).
 4. In the same project, open Google Auth Platform, set the audience to External
    and click **Publish app** so the status is "In production" (Testing-mode
-   refresh tokens expire after 7 days). Create a client of type **Desktop app**
-   and put its ID and secret in `.env.local` as `GOOGLE_BUSINESS_CLIENT_ID` and
+   refresh tokens expire after 7 days). Publish stays unavailable until the
+   Branding page has a home page link, a privacy policy link, a terms of service
+   link and an authorized domain, none of which the form marks as required; the
+   site's own address and `/privacy` do. Leave the logo empty: uploading one
+   starts Google's verification review, which a private app does not need.
+   Create a client of type **Desktop app** and put its ID and secret in
+   `.env.local` as `GOOGLE_BUSINESS_CLIENT_ID` and
    `GOOGLE_BUSINESS_CLIENT_SECRET`. Copy the secret when the client is created.
 5. Run `npm run google:auth` and sign in with the account from step 2 (scope
    `business.manage`; Google warns the app is unverified, which is expected for
@@ -215,10 +234,25 @@ To connect it (Google approves API access by hand, so start early):
    Management API and the My Business Business Information API, then run
    `npm run google:auth -- --locations`. It prints the account and location IDs
    and the listing's Maps and write-a-review links.
-7. Put those four values in `siteConfig.googleBusiness`, copy the three
-   `GOOGLE_BUSINESS_*` values into Vercel (Production, server-only), deploy, and
-   check that the carousel shows real reviews and still says which reviews it
-   shows. Then remove `GOOGLE_REVIEWS_MODE` from Production.
+
+   The Google My Business API (`mybusiness.googleapis.com`, the one that serves
+   reviews) is hidden unless the console is signed in as the account Google
+   approved, the one that submitted the form. From any other account it is
+   missing from the API Library, its page says "Failed to load", and
+   `gcloud services enable mybusiness.googleapis.com` answers PERMISSION_DENIED
+   (`servicemanagement.services.bind`), even on an approved project with the
+   300 quota. If the project belongs to another account, give the approved
+   account the Editor role (IAM & Admin → IAM → Grant access), switch to it in
+   the console and enable the API from the Library. With two accounts signed
+   in, console links open under the first one: check the profile picture, or
+   add `?authuser=1` to the address.
+
+7. Put those four values in `siteConfig.googleBusiness` and check the real
+   reviews with a local production build (`npm run build && npm run start`): a
+   preview deployment shows the samples. Copy the three `GOOGLE_BUSINESS_*`
+   values into Vercel (Production, as secrets) before the change is merged,
+   deploy, and check that the carousel shows real reviews and still says which
+   reviews it shows. Then remove `GOOGLE_REVIEWS_MODE` from Production.
 
 The refresh token belongs to the account that signed in. It keeps working as
 long as it is used at least every six months and that account keeps its access

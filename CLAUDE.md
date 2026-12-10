@@ -93,7 +93,7 @@ src/
                             # session.ts (cookies), request.ts (host check), config.ts, emails.ts
     instagram.ts            # Instagram media fetch (ISR) + mock/off modes
     instagram-token.ts      # Rotating Instagram token: Redis copy first, env fallback, refresh
-    google-reviews.ts       # Business Profile reviews (owner OAuth) + live/mock/off modes
+    google-reviews.ts       # Business Profile reviews (owner or manager OAuth) + live/mock/off modes
     kv.ts                   # Upstash Redis over REST with plain fetch (no SDK; keeps pages static);
                             # kvFresh() is uncached and for request-time code only
     cron.ts                 # CRON_SECRET check for Vercel Cron routes
@@ -324,22 +324,24 @@ Rules:
   FaqSection. Re-add them in `app/(site)/page.tsx` when asked. Carousels use the shared
   `ui/Carousel` (1 card per view on phones, 2 on tablets, 3 on desktop); the
   Services page keeps the full grid.
-- **Google reviews (client decisions 2026-10-21):** `lib/google-reviews.ts` reads
+- **Google reviews (client decisions 2026-10-21; live since 2026-12-10):** `lib/google-reviews.ts` reads
   the shop's own Business Profile (API v4 `reviews.list`) with the OAuth refresh
   token of an account that owns or **manages** it (the developer's, a manager
-  since 2026-11-10; README → "Google reviews" has the status and steps), keeps
+  since 2026-11-10; README → "Google reviews" has the setup steps), keeps
   4- and 5-star reviews with text, newest first (10), refreshed hourly by
   `export const revalidate` in the home page. The description must keep saying which
   reviews are shown, beside Google's rating and count across all reviews (FTC 16
   CFR 465.7(b)). Cards auto-advance every 6 s via `Carousel autoAdvanceMs` with a
   Pause button (holds on hover/focus, stops when the visitor scrolls, off for
   reduced motion). No Review/AggregateRating schema (self-serving reviews are
-  ineligible). The section renders nothing until the API is configured
-  (`GOOGLE_BUSINESS_*` env + `siteConfig.googleBusiness` IDs); `GOOGLE_REVIEWS_MODE=mock`
-  shows the samples in `content/sample-reviews.ts`. **Client decision 2026-10-27:**
-  production runs mock while the site is in development (kept at launch,
-  2026-10-29), so the shop can see the carousel; on production, live reviews take over by themselves once the API is
-  configured. Samples always carry the visible "Sample reviews and rating, not
+  ineligible). The section renders nothing unless the API is configured
+  (`GOOGLE_BUSINESS_*` env + `siteConfig.googleBusiness` IDs); when Google cannot
+  be reached it shows a link to the listing instead, never samples.
+  `GOOGLE_REVIEWS_MODE=mock` shows the samples in `content/sample-reviews.ts`.
+  Production has no mode set (it ran mock until the API was connected; a mock
+  setting there gives way to live reviews once the API is configured). Preview
+  deployments run mock and have no credentials, so check real reviews with a
+  local production build, not a preview. Samples always carry the visible "Sample reviews and rating, not
   from real customers" notice and `data-nosnippet`; never remove either.
 - **Hidden at the client's request (2026-10-21), one switch each in
   `content/visibility.ts`; flip it to restore that part everywhere:**

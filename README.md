@@ -58,6 +58,25 @@ at Vercel and Resend:
   `.env.example`. `vercel env pull` overwrites `.env.local`, so merge values in
   by hand instead.
 
+## Image optimization usage
+
+Vercel prepares every `next/image` photo in the sizes visitors ask for and
+counts that work: one **transformation** and one **cache write** each time it
+prepares a size it does not already hold. The Hobby plan includes 5,000
+transformations a month; past the allowance, new sizes fail (HTTP 402) and the
+photo's place stays empty until the month turns over. Three settings keep the
+count low:
+
+- Instagram posts are fetched once a day, not hourly (`INSTAGRAM_REVALIDATE_SECONDS`
+  in `src/lib/instagram.ts`). Instagram gives the same photo a new address on
+  every call, and a new address is a new image to Vercel, so each fetch makes
+  Vercel prepare all eight photos again. This was most of the usage.
+- `minimumCacheTTL` in `next.config.ts` keeps a prepared image for 31 days.
+- `deviceSizes` in `next.config.ts` offers four widths instead of eight.
+
+The numbers are on Vercel under Usage, "Image Optimization". Photos in
+`public/images` are prepared once per size and kept until the file changes.
+
 ## Where things stand (2026-11-30)
 
 A full review of the site on 2026-11-30 produced a list of approved changes,
@@ -129,8 +148,11 @@ aspect ratio) with a native-dialog viewer. To add photos:
 
 The home page carousel mirrors the "Instafeed" slider on iagperformance.com but is
 built in: `src/lib/instagram.ts` fetches recent posts from the Instagram API
-server-side, caches them for an hour (ISR), validates the response, and renders
-`InstagramFeed`. Without a token it shows a follow card instead of fake posts.
+server-side, caches them for a day, validates the response, and renders
+`InstagramFeed`. A new post can take up to a day to appear. Do not shorten this:
+Instagram returns a different address for the same photo on every call, and
+Vercel's image optimizer counts each new address as a new image (see
+"Image optimization usage"). Without a token it shows a follow card instead of fake posts.
 
 Modes (`INSTAGRAM_FEED_MODE`): `live` (default when a token is set), `mock`
 (local placeholder tiles, on in `.env.local` for design review), `off`.

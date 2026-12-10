@@ -63,14 +63,14 @@ at Vercel and Resend:
 A full review of the site on 2026-11-30 produced a list of approved changes,
 built one step at a time, each as its own pull request:
 
-| Step              | What                                                                                                                                            | Status                 |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| 1. Address        | The shop moved to 5243 Morehead Rd; "Next to Charlotte Motor Speedway, minutes from I-85"                                                       | Live (#8)              |
-| 2. Upgrade        | Next.js 16.4.6, React 19.3.1 and the in-range minor updates; `npm audit` reports nothing                                                        | Live (#9)              |
-| 3. Google reviews | Real reviews in place of the labelled samples, with a "Leave a review" button                                                                   | Live (#12, 2026-12-10) |
-| 4. Visitor fixes  | Service choice kept after a form error, phone menu, Maps button at 320px, field outlines, privacy wording, search titles and descriptions, etc. | Live (#10)             |
-| 5. Rate limiting  | Two approved hardening changes: the admin sign-in counter and a shared counter for the booking form                                             | Not started            |
-| 6. Housekeeping   | Six small fixes (footer year, the Instagram follow card at 320px, sitemap dates, the breadcrumb Home link, this file, `CLAUDE.md`)              | Not started            |
+| Step              | What                                                                                                                                                                | Status                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| 1. Address        | The shop moved to 5243 Morehead Rd; "Next to Charlotte Motor Speedway, minutes from I-85"                                                                           | Live (#8)              |
+| 2. Upgrade        | Next.js 16.4.6, React 19.3.1 and the in-range minor updates; `npm audit` reports nothing                                                                            | Live (#9)              |
+| 3. Google reviews | Real reviews in place of the labelled samples, with a "Leave a review" button                                                                                       | Live (#12, 2026-12-10) |
+| 4. Visitor fixes  | Service choice kept after a form error, phone menu, Maps button at 320px, field outlines, privacy wording, search titles and descriptions, etc.                     | Live (#10)             |
+| 5. Rate limiting  | Two approved hardening changes: the admin sign-in counter and a shared counter for the booking form                                                                 | Not started            |
+| 6. Housekeeping   | Small fixes: footer year, the Instagram handle at 320px (follow card and the label above the feed), sitemap dates, the breadcrumb Home link, this file, `CLAUDE.md` | Live (#14)             |
 
 Each step is a branch from `main` and one pull request; merging to `main`
 deploys to production.

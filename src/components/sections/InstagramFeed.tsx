@@ -46,8 +46,8 @@ export async function InstagramFeed() {
           <Card className="items-start">
             <Icon name="camera" className="size-8 text-accent" />
             <p className="text-lg text-fg">
-              Follow <span className="font-semibold">@{handle}</span> for build photos,
-              dyno numbers and shop updates.
+              Follow <span className="font-semibold wrap-anywhere">@{handle}</span> for
+              build photos, dyno numbers and shop updates.
             </p>
             <p className="text-sm text-muted">
               Recent posts appear here automatically once the Instagram feed is connected.

@@ -1,3 +1,4 @@
+import { CopyrightYear } from "@/components/layout/CopyrightYear";
 import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -13,7 +14,6 @@ const footerLinkClasses =
   "focus-ring inline-flex min-h-11 items-center rounded-md text-muted hover:text-fg";
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border bg-surface">
       <Container className="py-14 lg:py-20">
@@ -79,7 +79,8 @@ export function Footer() {
           </p>
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
             <p>
-              © {year} {siteConfig.legalName}. All rights reserved.
+              © <CopyrightYear builtIn={new Date().getFullYear()} />{" "}
+              {siteConfig.legalName}. All rights reserved.
             </p>
             <a href={mailtoHref(siteConfig.email)} className={footerLinkClasses}>
               {siteConfig.email}

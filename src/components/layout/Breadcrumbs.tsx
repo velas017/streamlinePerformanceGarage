@@ -34,7 +34,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 ) : (
                   <InternalLink
                     href={item.href}
-                    className="inline-flex min-h-11 items-center rounded-md focus-ring hover:text-fg"
+                    className="inline-flex min-h-11 min-w-11 items-center rounded-md focus-ring hover:text-fg"
                   >
                     {item.name}
                   </InternalLink>

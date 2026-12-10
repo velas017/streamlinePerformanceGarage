@@ -53,6 +53,11 @@ describe("layout chrome", () => {
     );
     await expectNoA11yViolations(container);
     expect(screen.getByText("Services")).toHaveAttribute("aria-current", "page");
+    // "Home" is a short word: the link needs a minimum width to be a 44px target.
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass(
+      "min-h-11",
+      "min-w-11",
+    );
     const script = container.querySelector('script[type="application/ld+json"]');
     expect(script?.textContent).toContain('"BreadcrumbList"');
   });

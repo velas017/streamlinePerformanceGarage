@@ -5,11 +5,12 @@ import { siteConfig } from "@/lib/site-config";
 
 /**
  * Google reviews for the home page, from the shop's own Business Profile (API
- * v4 `reviews.list`, OAuth with the owner's refresh token). Only 4- and 5-star
- * reviews with text are shown, newest first, and the section says so: filtering
- * by rating is fine as long as the page never implies these are all the
- * reviews (FTC 16 CFR 465.7(b)). Mirrors lib/instagram.ts: validated, cached
- * with the page's hourly ISR, and never able to break the home page.
+ * v4 `reviews.list`, OAuth with an owner's or manager's refresh token). Only
+ * 4- and 5-star reviews with text are shown, newest first, and the section
+ * says so: filtering by rating is fine as long as the page never implies these
+ * are all the reviews (FTC 16 CFR 465.7(b)). Mirrors lib/instagram.ts:
+ * validated, cached with the page's hourly ISR, and never able to break the
+ * home page.
  */
 
 export type StarCount = 1 | 2 | 3 | 4 | 5;
@@ -44,6 +45,8 @@ export type ReviewsMode = "live" | "mock" | "off";
 export const FEATURED_MIN_RATING = 4;
 export const FEATURED_LIMIT = 10;
 const ANONYMOUS_AUTHOR = "A Google user";
+/** Google is asked on every rebuild of the home page; a stalled answer must not hold one up. */
+const REQUEST_TIMEOUT_MS = 10_000;
 
 const STAR_COUNTS = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 } as const;
 
@@ -56,7 +59,8 @@ const reviewSchema = z.object({
   reviewer: z
     .object({
       displayName: z.string().optional(),
-      profilePhotoUrl: z.url().optional(),
+      // A photo link that is not a URL costs the photo, not the review.
+      profilePhotoUrl: z.url().optional().catch(undefined),
       isAnonymous: z.boolean().optional(),
     })
     .optional(),
@@ -66,7 +70,8 @@ const reviewSchema = z.object({
 });
 
 const reviewsResponseSchema = z.object({
-  reviews: z.array(reviewSchema).optional(),
+  /** Each one is checked on its own (readReviews), so one odd review cannot hide the rest. */
+  reviews: z.array(z.unknown()).optional(),
   averageRating: z.number().optional(),
   totalReviewCount: z.number().int().optional(),
 });
@@ -131,9 +136,24 @@ export function normalizeReview(item: z.infer<typeof reviewSchema>): GoogleRevie
   };
 }
 
+/** The reviews that have the expected shape and a star rating; the others are skipped and counted in the log. */
+function readReviews(items: readonly unknown[]): GoogleReview[] {
+  const reviews = items.flatMap((item) => {
+    const parsed = reviewSchema.safeParse(item);
+    const review = parsed.success ? normalizeReview(parsed.data) : null;
+    return review ? [review] : [];
+  });
+  const skipped = items.length - reviews.length;
+  if (skipped > 0) {
+    console.error(`[google-reviews] skipped ${skipped} of ${items.length} reviews`);
+  }
+  return reviews;
+}
+
 async function fetchLiveReviews(config: LiveConfig): Promise<GoogleReviewsData> {
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       client_id: config.clientId,
@@ -153,6 +173,7 @@ async function fetchLiveReviews(config: LiveConfig): Promise<GoogleReviewsData> 
   url.searchParams.set("pageSize", "50");
   url.searchParams.set("orderBy", "updateTime desc");
   const response = await fetch(url, {
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: { authorization: `Bearer ${token.access_token}` },
   });
   if (!response.ok) throw new Error(`Business Profile API responded ${response.status}`);
@@ -160,11 +181,8 @@ async function fetchLiveReviews(config: LiveConfig): Promise<GoogleReviewsData> 
   if (!parsed.success)
     throw new Error("Business Profile API returned an unexpected shape");
 
-  const reviews = (parsed.data.reviews ?? [])
-    .map(normalizeReview)
-    .filter((review) => review !== null);
   return {
-    reviews: selectFeaturedReviews(reviews),
+    reviews: selectFeaturedReviews(readReviews(parsed.data.reviews ?? [])),
     averageRating: parsed.data.averageRating,
     totalReviewCount: parsed.data.totalReviewCount,
     sample: false,
@@ -177,15 +195,13 @@ async function fetchLiveReviews(config: LiveConfig): Promise<GoogleReviewsData> 
  */
 function buildSampleReviews(now: Date): GoogleReviewsData {
   const day = 24 * 60 * 60 * 1000;
-  const reviews = sampleReviews.map(
-    (review, index): GoogleReview => ({
-      id: `sample-${index + 1}`,
-      author: review.author,
-      rating: review.rating,
-      text: review.text,
-      createdAt: new Date(now.getTime() - review.daysAgo * day).toISOString(),
-    }),
-  );
+  const reviews = sampleReviews.map((review, index): GoogleReview => ({
+    id: `sample-${index + 1}`,
+    author: review.author,
+    rating: review.rating,
+    text: review.text,
+    createdAt: new Date(now.getTime() - review.daysAgo * day).toISOString(),
+  }));
   return {
     reviews: selectFeaturedReviews(reviews),
     ...sampleReviewSummary,

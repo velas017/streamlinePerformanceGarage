@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import type { GoogleReviewsData } from "@/lib/google-reviews";
-import { primaryLocation } from "@/lib/site-config";
+import { primaryLocation, siteConfig } from "@/lib/site-config";
 import { renderAccessible } from "@/test/render";
 
 const NOW = new Date("2026-10-21T12:00:00.000Z");
@@ -60,8 +60,17 @@ describe("ReviewsSection", () => {
     expect(screen.getByRole("img", { name: "5 out of 5 stars" })).toBeInTheDocument();
     expect(screen.getByText("last week")).toBeInTheDocument();
     const allReviews = screen.getByRole("link", { name: /see all reviews on google/i });
-    expect(allReviews).toHaveAttribute("href", primaryLocation.mapsUrl);
+    const { reviewsUrl, writeReviewUrl } = siteConfig.googleBusiness;
+    expect(allReviews).toHaveAttribute("href", reviewsUrl ?? primaryLocation.mapsUrl);
     expect(allReviews).toHaveAttribute("target", "_blank");
+    // The button exists exactly when the listing's review link is known.
+    const leaveReview = screen.queryByRole("link", { name: /leave a review/i });
+    if (writeReviewUrl) {
+      expect(leaveReview).toHaveAttribute("href", writeReviewUrl);
+      expect(leaveReview).toHaveAttribute("target", "_blank");
+    } else {
+      expect(leaveReview).toBeNull();
+    }
     expect(screen.queryByText(/sample reviews/i)).toBeNull();
   });
 
@@ -72,7 +81,9 @@ describe("ReviewsSection", () => {
         now={NOW}
       />,
     );
-    const notice = screen.getByText(/sample reviews and rating, not from real customers/i);
+    const notice = screen.getByText(
+      /sample reviews and rating, not from real customers/i,
+    );
     expect(notice.closest("[data-nosnippet]")).not.toBeNull();
     expect(
       screen.getByRole("list", { name: "Google reviews" }).closest("[data-nosnippet]"),

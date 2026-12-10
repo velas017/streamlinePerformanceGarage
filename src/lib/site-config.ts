@@ -103,17 +103,20 @@ export const siteConfig = {
   instagramHandle: "streamline_performance_garage",
   /**
    * The Google Business Profile behind the reviews carousel (lib/google-reviews.ts).
-   * TODO(owner): fill in once Google approves API access: the numeric account and
-   * location IDs (Account Management / Business Information APIs) and the
-   * listing's `metadata.mapsUri` and `metadata.newReviewUri`.
+   * Printed by `npm run google:auth -- --locations` (2026-12-10): the numeric
+   * account and location IDs and the listing's `metadata.mapsUri` and
+   * `metadata.newReviewUri`. They identify the listing and are not secret.
    */
   googleBusiness: {
-    accountId: null as string | null,
-    locationId: null as string | null,
+    accountId: "116423270706406740465" as string | null,
+    locationId: "10606930244760622809" as string | null,
     /** "See all reviews" target; falls back to the shop's Maps link while null. */
-    reviewsUrl: null as `https://${string}` | null,
+    reviewsUrl: "https://maps.google.com/maps?cid=11398347665548698204" as
+      `https://${string}` | null,
     /** "Leave a review" target; the button is hidden while null. */
-    writeReviewUrl: null as `https://${string}` | null,
+    writeReviewUrl:
+      "https://search.google.com/local/writereview?placeid=ChIJR3wrKVEbVIgRXOJuj88QL54" as
+        `https://${string}` | null,
   },
   socials: [
     {

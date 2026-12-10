@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+    // Vercel counts every size of every image it prepares (transformations and
+    // cache writes, with a monthly allowance). Two settings keep that low:
+    // prepared images are kept for 31 days, the longest Vercel allows, instead
+    // of Next.js's 4 hours (reviewer photos from Google ask for one day)...
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+    // ...and pages offer four widths instead of the default eight. All four
+    // are in the default list, so sizes prepared before this change are reused.
+    deviceSizes: [640, 828, 1200, 1920],
     remotePatterns: [
       // Instagram media (feed carousel). Add a photography CDN here if one is used.
       { protocol: "https", hostname: "**.cdninstagram.com" },

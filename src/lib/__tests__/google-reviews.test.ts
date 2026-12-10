@@ -205,6 +205,44 @@ describe("getGoogleReviews (live)", () => {
     expect(reviewsUrl.searchParams.get("orderBy")).toBe("updateTime desc");
   });
 
+  it("keeps the readable reviews when one has an unexpected shape or a bad photo link", async () => {
+    configureLive();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL) =>
+        String(input) === "https://oauth2.googleapis.com/token"
+          ? Response.json({ access_token: "access" })
+          : Response.json({
+              averageRating: 5,
+              totalReviewCount: 3,
+              reviews: [
+                { reviewId: "broken", starRating: "FIVE", comment: "Test" },
+                {
+                  reviewId: "photo",
+                  reviewer: { displayName: "Ann", profilePhotoUrl: "not a link" },
+                  starRating: "FIVE",
+                  comment: "Test",
+                  createTime: "2026-10-02T00:00:00Z",
+                },
+                {
+                  reviewId: "fine",
+                  reviewer: { displayName: "Bo" },
+                  starRating: "FOUR",
+                  comment: "Test",
+                  createTime: "2026-10-01T00:00:00Z",
+                },
+              ],
+            }),
+      ),
+    );
+
+    const result = await getGoogleReviews();
+    if (result.status !== "ok") throw new Error(`expected ok, got ${result.status}`);
+    expect(result.data.reviews.map((item) => item.id)).toEqual(["photo", "fine"]);
+    expect(result.data.reviews[0]).not.toHaveProperty("photoUrl");
+    expect(console.error).toHaveBeenCalledWith("[google-reviews] skipped 1 of 3 reviews");
+  });
+
   it("reports unavailable instead of throwing when Google fails", async () => {
     configureLive();
     vi.stubGlobal(

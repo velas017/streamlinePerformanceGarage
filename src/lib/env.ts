@@ -47,7 +47,7 @@ const envSchema = z.object({
   GOOGLE_BUSINESS_CLIENT_ID: optionalString,
   GOOGLE_BUSINESS_CLIENT_SECRET: optionalString,
   GOOGLE_BUSINESS_REFRESH_TOKEN: optionalString,
-  /** "live" uses the API, "mock" renders sample reviews (never in production), "off" hides the section. */
+  /** "live" uses the API, "mock" renders labelled samples (on production, live wins once configured), "off" hides the section. */
   GOOGLE_REVIEWS_MODE: z.enum(["live", "mock", "off"]).optional(),
   /**
    * Server-only. The people who may sign in to the admin area (comma-separated

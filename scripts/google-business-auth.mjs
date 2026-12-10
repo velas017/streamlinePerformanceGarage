@@ -103,6 +103,9 @@ async function listLocations() {
     );
     url.searchParams.set("readMask", "name,title,metadata");
     const { locations = [] } = await googleGet(url, accessToken);
+    if (locations.length === 0) {
+      console.log(`\nNo Business Profile under ${account.accountName ?? accountId}.`);
+    }
 
     for (const location of locations) {
       const locationId = location.name.replace("locations/", "");
@@ -224,7 +227,7 @@ async function signIn() {
 
   console.log(`Signed in as ${email}.`);
   console.log(`Saved ${TOKEN_KEY} to .env.local.`);
-  console.log("Once Google approves API access: npm run google:auth -- --locations");
+  console.log("Next, to print the listing's IDs: npm run google:auth -- --locations");
 }
 
 await (process.argv.includes("--locations") ? listLocations() : signIn());

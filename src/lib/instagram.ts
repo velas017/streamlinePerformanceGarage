@@ -40,7 +40,14 @@ const mediaSchema = z.object({
 
 const responseSchema = z.object({ data: z.array(mediaSchema) });
 
-export const INSTAGRAM_REVALIDATE_SECONDS = 60 * 60;
+/**
+ * How long one answer from Instagram is reused. Keep it at a day: Instagram
+ * signs every photo address again on each call, and Vercel's image optimizer
+ * treats a new address as a new image (one transformation and one cache write
+ * per size, against a monthly allowance). Hourly refreshes used that allowance
+ * up. The addresses stay valid for about five days, so a day is safe.
+ */
+export const INSTAGRAM_REVALIDATE_SECONDS = 24 * 60 * 60;
 export const INSTAGRAM_POST_LIMIT = 8;
 
 export const instagramProfileUrl =

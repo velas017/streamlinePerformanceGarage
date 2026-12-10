@@ -63,14 +63,14 @@ at Vercel and Resend:
 A full review of the site on 2026-11-30 produced a list of approved changes,
 built one step at a time, each as its own pull request:
 
-| Step              | What                                                                                                                                            | Status                                    |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| 1. Address        | The shop moved to 5243 Morehead Rd; "Next to Charlotte Motor Speedway, minutes from I-85"                                                       | Live (#8)                                 |
-| 2. Upgrade        | Next.js 16.4.6, React 19.3.1 and the in-range minor updates; `npm audit` reports nothing                                                        | Live (#9)                                 |
-| 3. Google reviews | Real reviews in place of the labelled samples, with a "Leave a review" button                                                                   | Waiting on the Google sign-in (see below) |
-| 4. Visitor fixes  | Service choice kept after a form error, phone menu, Maps button at 320px, field outlines, privacy wording, search titles and descriptions, etc. | Live (#10)                                |
-| 5. Rate limiting  | Two approved hardening changes: the admin sign-in counter and a shared counter for the booking form                                             | Not started                               |
-| 6. Housekeeping   | Six small fixes (footer year, the Instagram follow card at 320px, sitemap dates, the breadcrumb Home link, this file, `CLAUDE.md`)              | Not started                               |
+| Step              | What                                                                                                                                            | Status                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| 1. Address        | The shop moved to 5243 Morehead Rd; "Next to Charlotte Motor Speedway, minutes from I-85"                                                       | Live (#8)              |
+| 2. Upgrade        | Next.js 16.4.6, React 19.3.1 and the in-range minor updates; `npm audit` reports nothing                                                        | Live (#9)              |
+| 3. Google reviews | Real reviews in place of the labelled samples, with a "Leave a review" button                                                                   | Live (#12, 2026-12-10) |
+| 4. Visitor fixes  | Service choice kept after a form error, phone menu, Maps button at 320px, field outlines, privacy wording, search titles and descriptions, etc. | Live (#10)             |
+| 5. Rate limiting  | Two approved hardening changes: the admin sign-in counter and a shared counter for the booking form                                             | Not started            |
+| 6. Housekeeping   | Six small fixes (footer year, the Instagram follow card at 320px, sitemap dates, the breadcrumb Home link, this file, `CLAUDE.md`)              | Not started            |
 
 Each step is a branch from `main` and one pull request; merging to `main`
 deploys to production.
@@ -86,8 +86,7 @@ Marked `TODO(owner)` in code:
 
 - `src/lib/site-config.ts`: confirm the map pin for 5243 Morehead Rd (the
   coordinates came from a geocoder, which also knows a 5243 Morehead Road in
-  Harrisburg, 28075), set `foundingYear`, and fill in `googleBusiness` (step 7
-  under "Google reviews").
+  Harrisburg, 28075) and set `foundingYear`.
 - `src/content/locations.ts`: turn-by-turn directions for the Morehead Rd shop.
 - `src/app/(site)/about/page.tsx`: the real founding story and team. "Factory-level
   diagnostics" and "photo inspections" were taken off the page on 2026-11-30
@@ -99,9 +98,6 @@ Outside the code:
 - The shop's address on Google Business Profile, Apple Maps, Facebook,
   Instagram, Bing and Yelp: the owner updates these. Changing the address on
   the Business Profile can trigger a new verification.
-- Google reviews: Google approved API access (2026-11-30). The OAuth client,
-  the one-time sign-in and the Vercel values are left; "Google reviews" has
-  the steps. Labelled samples show until then.
 - Vercel plan: the project is on Hobby, whose terms do not allow commercial
   sites. Moving to Pro is decided and still to be done.
 - This repository is public; it is to be made private.

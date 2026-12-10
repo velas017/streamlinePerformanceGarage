@@ -32,6 +32,12 @@ describe("sitemap + robots", () => {
     }
   });
 
+  it("gives no dates: the deploy date would mark every page as changed", () => {
+    for (const entry of entries) {
+      expect(entry.lastModified).toBeUndefined();
+    }
+  });
+
   it("never lists the private admin area", () => {
     expect(urls.filter((url) => url.includes("/admin"))).toEqual([]);
   });

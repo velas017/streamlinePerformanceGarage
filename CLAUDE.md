@@ -411,9 +411,12 @@ Rules:
   rendered in caps by `layout/BookNowButton`; always use that component) and
   "Call (704) 277-5099" (`tel:`). Both visible above the fold on mobile.
 - **Instagram feed:** `lib/instagram.ts` fetches the business account's media
-  (ISR 1h) when a token is available; `INSTAGRAM_FEED_MODE=mock` renders local
+  (kept for a day) when a token is available; `INSTAGRAM_FEED_MODE=mock` renders local
   placeholders for design review; otherwise a follow card renders. Never fake
-  posts in production. The token refreshes itself: a Vercel Cron job (Mondays
+  posts in production. Never fetch the posts more often than daily: Instagram
+  returns a new address for the same photo on every call, and each new address
+  costs Vercel image transformations and cache writes (Hobby allowance; README
+  → "Image optimization usage"). The token refreshes itself: a Vercel Cron job (Mondays
   09:00 UTC, `CRON_SECRET`-protected) saves a fresh one plus its expiry and the
   run's outcome in Upstash Redis (`KV_REST_API_*`), which the feed reads before
   `INSTAGRAM_ACCESS_TOKEN`. Never read Redis with `cache: "no-store"` or the
